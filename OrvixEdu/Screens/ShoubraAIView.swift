@@ -1,6 +1,7 @@
 import SwiftUI
 import PhotosUI
 import UniformTypeIdentifiers
+import UIKit
 
 struct ShoubraAIView: View {
     @EnvironmentObject private var appState: AppState

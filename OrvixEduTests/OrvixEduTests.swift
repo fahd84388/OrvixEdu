@@ -12,27 +12,29 @@ final class OrvixEduTests: XCTestCase {
         XCTAssertEqual(prep.displayBotName, "Prep T1")
     }
 
-    @MainActor
-    func testCalculatorEngineMathAndTrig() throws {
-        let calc = CalculatorEngine()
-        calc.isDeg = true
-        let s = try calc.evaluateExpression("sin(30)+cos(60)")
-        XCTAssertEqual(s, 1.0, accuracy: 1e-9)
+    func testCalculatorEngineMathAndTrig() async throws {
+        try await MainActor.run {
+            let calc = CalculatorEngine()
+            calc.isDeg = true
+            let s = try calc.evaluateExpression("sin(30)+cos(60)")
+            XCTAssertEqual(s, 1.0, accuracy: 1e-9)
 
-        let p = try calc.evaluateExpression("2^3+sqrt(16)")
-        XCTAssertEqual(p, 12.0, accuracy: 1e-9)
+            let p = try calc.evaluateExpression("2^3+sqrt(16)")
+            XCTAssertEqual(p, 12.0, accuracy: 1e-9)
 
-        let f = try calc.evaluateExpression("fact(5)")
-        XCTAssertEqual(f, 120.0, accuracy: 1e-9)
+            let f = try calc.evaluateExpression("fact(5)")
+            XCTAssertEqual(f, 120.0, accuracy: 1e-9)
+        }
     }
 
-    @MainActor
-    func testSearchNormalizationArabicToEnglish() {
-        let vm = HomeViewModel()
-        let normalized = vm.normalizeText("محاضرة ترمودايناميك واحد")
-        XCTAssertTrue(normalized.contains("lec"))
-        XCTAssertTrue(normalized.contains("thermodynamics"))
-        XCTAssertTrue(normalized.contains("1"))
+    func testSearchNormalizationArabicToEnglish() async {
+        await MainActor.run {
+            let vm = HomeViewModel()
+            let normalized = vm.normalizeText("محاضرة ترمودايناميك واحد")
+            XCTAssertTrue(normalized.contains("lec"))
+            XCTAssertTrue(normalized.contains("thermodynamics"))
+            XCTAssertTrue(normalized.contains("1"))
+        }
     }
 
     func testGradeEvaluationBands() {
@@ -72,12 +74,13 @@ final class OrvixEduTests: XCTestCase {
         XCTAssertEqual(cfg.database["Thermodynamics"]?.doctorRoots["Dr. Ahmed"]?.first?.children?.first?.name, "Lec 1.pdf")
     }
 
-    @MainActor
-    func testDriveURLResolution() {
-        let mgr = OfflineStorageManager.shared
-        let id = mgr.extractDriveId(from: "https://drive.google.com/file/d/1AbCdEfGhI/view?usp=sharing")
-        XCTAssertEqual(id, "1AbCdEfGhI")
-        let dl = mgr.directDownloadURL(for: "https://drive.google.com/file/d/1AbCdEfGhI/view")
-        XCTAssertEqual(dl?.absoluteString, "https://drive.usercontent.google.com/download?id=1AbCdEfGhI&export=download&confirm=t")
+    func testDriveURLResolution() async {
+        await MainActor.run {
+            let mgr = OfflineStorageManager.shared
+            let id = mgr.extractDriveId(from: "https://drive.google.com/file/d/1AbCdEfGhI/view?usp=sharing")
+            XCTAssertEqual(id, "1AbCdEfGhI")
+            let dl = mgr.directDownloadURL(for: "https://drive.google.com/file/d/1AbCdEfGhI/view")
+            XCTAssertEqual(dl?.absoluteString, "https://drive.usercontent.google.com/download?id=1AbCdEfGhI&export=download&confirm=t")
+        }
     }
 }

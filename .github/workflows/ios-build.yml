@@ -14,15 +14,28 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Select Xcode
-        run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+        run: |
+          sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          xcodebuild -version
+          xcrun simctl list devices available
 
       - name: Run Unit Tests (Simulator)
         run: |
-          xcodebuild test \
-            -project OrvixEdu.xcodeproj \
-            -scheme OrvixEdu \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
-            CODE_SIGNING_ALLOWED=NO
+          SIM_ID=$(xcrun simctl list devices available iPhone -j | python3 -c "import sys,json; devs=[d for r in json.load(sys.stdin)['devices'].values() for d in r if d.get('isAvailable') and 'iPhone' in d.get('name','')]; print(devs[-1]['udid'] if devs else '')")
+          echo "Using Simulator UDID: $SIM_ID"
+          if [ -n "$SIM_ID" ]; then
+            xcodebuild test \
+              -project OrvixEdu.xcodeproj \
+              -scheme OrvixEdu \
+              -destination "id=$SIM_ID" \
+              CODE_SIGNING_ALLOWED=NO
+          else
+            xcodebuild test \
+              -project OrvixEdu.xcodeproj \
+              -scheme OrvixEdu \
+              -destination 'generic/platform=iOS Simulator' \
+              CODE_SIGNING_ALLOWED=NO
+          fi
 
       - name: Build Simulator App (for Appetize.io Preview)
         run: |

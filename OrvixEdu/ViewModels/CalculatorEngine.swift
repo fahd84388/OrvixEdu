@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 
 /// Full CASIO fx-991EX ClassWiz expression evaluator (DEG/RAD, SHIFT, S<=>D fraction, Memory, Ans, Trig, Log/Ln, Roots, Factorial).
 @MainActor

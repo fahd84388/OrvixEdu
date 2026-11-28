@@ -1,5 +1,6 @@
 import SwiftUI
 import PhotosUI
+import UniformTypeIdentifiers
 
 struct CommunityChatView: View {
     @EnvironmentObject private var appState: AppState

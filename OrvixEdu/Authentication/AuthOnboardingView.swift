@@ -1,5 +1,6 @@
 import SwiftUI
 import PhotosUI
+import UIKit
 
 struct AuthOnboardingView: View {
     let canDismiss: Bool

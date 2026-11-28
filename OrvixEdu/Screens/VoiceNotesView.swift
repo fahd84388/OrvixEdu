@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct VoiceNotesView: View {
     @EnvironmentObject private var appState: AppState

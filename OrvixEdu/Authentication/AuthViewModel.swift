@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 import UIKit
 
 enum AuthMode: String, CaseIterable {
