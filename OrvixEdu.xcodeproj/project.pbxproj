@@ -1,0 +1,615 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		D8E614D9DCE3498BB11C27B7 /* AppDelegate.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 73E10098BF919C9B6B0045D0 /* AppDelegate.swift */; };
+		6A9974B68FEFF2A4DA904DAC /* AppState.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = FA8D9F7CE401A5EB2A316187 /* AppState.swift */; };
+		31B297E9CA5FBC7C7F630CC6 /* OrvixEduApp.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 57508AB2C857581E0546F717 /* OrvixEduApp.swift */; };
+		C7EC6FC2F38E393D9B6CBEB0 /* AuthOnboardingView.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 0AC90394F94D299DC006E7B0 /* AuthOnboardingView.swift */; };
+		632DCD981483C11071FBFF97 /* AuthViewModel.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = AA44B97814C36A7C4C88F87F /* AuthViewModel.swift */; };
+		435F9EC12DB756E14E98D218 /* CommonViews.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = D9E827FDB2943BC65BE96900 /* CommonViews.swift */; };
+		0954CEBF43CAFDA91B538E23 /* FileViewerSheet.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 2773B22E3DCFA18BD05E69C2 /* FileViewerSheet.swift */; };
+		8730F874FC2531F74991086D /* NewFilesSheet.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 801907B7DBC361810F064A82 /* NewFilesSheet.swift */; };
+		5E47F74A39AB291FE60B181F /* ThemeManager.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 60FD735FCEFFE1CA17FA5297 /* ThemeManager.swift */; };
+		3EF42F33835798C19581166E /* AppConfig.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = DACEFA37B95C8BA415867DDE /* AppConfig.swift */; };
+		FBEE8C7F1D9D199AB565981C /* AcademicModels.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 6065E334FC107CB6446B52E3 /* AcademicModels.swift */; };
+		D38888A102D9D64B3257E26B /* AuthModels.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 4C959F1D2A504E52109178C9 /* AuthModels.swift */; };
+		988E90F353786876FA4A8DD0 /* FeatureModels.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = A70E325F34999905239B1486 /* FeatureModels.swift */; };
+		8AD6A58D8D008FDD37777B62 /* APIClient.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 0F3679BB737B38C4099173A2 /* APIClient.swift */; };
+		BEADF23B14E0BC8EF2AC2D7A /* FirebaseRTDBService.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = D0992EC231691C791B33C97E /* FirebaseRTDBService.swift */; };
+		C30233EDCB599CF86487AD4B /* WorkerAPIService.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = C7DBD067885293DAF6F39D43 /* WorkerAPIService.swift */; };
+		24F0F9C818D16B7966A4B74C /* Localization.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = E078697DB782B4AAFD10CD0B /* Localization.swift */; };
+		E122C365B09007B87A74C882 /* AdminDataTabView.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 8164EF3DA00DEC992BBA1957 /* AdminDataTabView.swift */; };
+		832B4856DA660367B252EE03 /* AdminGradesTabView.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 6359B7C224981E56B5EA5EE5 /* AdminGradesTabView.swift */; };
+		AAD6D6E187A464D5C82BD229 /* AdminManagementTabs.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = CBBAED8EC1C2923C0A0CA329 /* AdminManagementTabs.swift */; };
+		37863D583AEAD57E708E296F /* AdminPanelView.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 18FE362BB3B108354F55A990 /* AdminPanelView.swift */; };
+		03F27860504301BDCEDD9134 /* AttendanceView.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = DB5B1D88CA6F9DBCB040A972 /* AttendanceView.swift */; };
+		D2AA7063A78B7206D92D3265 /* CalculatorView.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 7F36E47684996BC10BA568EE /* CalculatorView.swift */; };
+		55E0485080B3CF8D12C88D91 /* CommunityChatView.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 203BADC33978EB6CAFF9572C /* CommunityChatView.swift */; };
+		C5FAC4D98BB3FD090730EC0A /* FavoritesView.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 276E6D70201B361302E8A513 /* FavoritesView.swift */; };
+		71D258D9C18B6879469B853C /* GradeTrackerView.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 25557214BA46F1F2CD6CCCDC /* GradeTrackerView.swift */; };
+		0F6F378E7CE873E39BFD9090 /* HomeView.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 237EB24058D21A14E97048FD /* HomeView.swift */; };
+		99272FE181D65CBD1FA07504 /* MainTabView.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = A2EBF44C988287DF7B19211A /* MainTabView.swift */; };
+		EE67C81ED0614ACAB2CD5263 /* OfflineDownloadsView.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 081E5194D00245ED9641760B /* OfflineDownloadsView.swift */; };
+		B76CF0A2F7C7373E26DF347F /* QuickLinksView.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 02B42D0D16BA5B8A3FF06BDE /* QuickLinksView.swift */; };
+		BFDA5D728C6D197823F0830F /* ScheduleView.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 5CD9DC7AF702419BE65C017B /* ScheduleView.swift */; };
+		11DD2B4AED421C5051A5317B /* SettingsView.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 5812FCFB5DF1FC8E698FB03E /* SettingsView.swift */; };
+		1709B52E72DD661DAA9504AC /* ShoubraAIView.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 9FBEE6E44089CF5817CD8906 /* ShoubraAIView.swift */; };
+		CEA1227A4A436BF085244FE8 /* TodoListView.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 4D6B8CE3B0F09208BB9CC443 /* TodoListView.swift */; };
+		6A641D4EB2B9B5A0DB6EE23A /* ToolsHubView.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 78E7538F68AE15FF925FBC52 /* ToolsHubView.swift */; };
+		CA797E8B57023022F5CBA195 /* VoiceNotesView.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 6915ECE21C33532F30B1B775 /* VoiceNotesView.swift */; };
+		2D9C683E5D8BDD6A43627DA3 /* VotePollView.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = FD766623BB28901F6EB6A423 /* VotePollView.swift */; };
+		76D655D7E2700365C0061FA7 /* WeeklyTasksView.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = EB8621AFE4561D94FE676979 /* WeeklyTasksView.swift */; };
+		22677DA4A7CBE7216403995A /* BiometricService.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = ED10414669910F32C0D1CAAF /* BiometricService.swift */; };
+		171CF258515C59E0A451E909 /* DeepLinkRouter.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 6E4DACA888373A67BE14D5E6 /* DeepLinkRouter.swift */; };
+		34F70357C05FEF05C7CDDC9A /* HapticService.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 323C6D03FE20E37E921C2CFB /* HapticService.swift */; };
+		AC49BD8C6CD874C832B2859F /* KeychainService.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = B8AE062178191280563C628F /* KeychainService.swift */; };
+		3EC6F00B9B30CBC0AC1D8F22 /* NetworkMonitor.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 04227605DA1F2BAC1E46E55D /* NetworkMonitor.swift */; };
+		E2260D1EF217B81F32624FE3 /* OfflineStorageManager.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = DA64560D9B81EF64900C77CC /* OfflineStorageManager.swift */; };
+		C3D026A7EC215102567395C2 /* PushNotificationService.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 85BD304B69A232F69E5C2051 /* PushNotificationService.swift */; };
+		EE80069458FEA011E40465BC /* AdminViewModel.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = E387B24B9E7F79C55B7EF41D /* AdminViewModel.swift */; };
+		4F9AB54DA2CED4A243DACF5C /* AttendanceViewModel.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = FC75415A096A3D3B556CA0C9 /* AttendanceViewModel.swift */; };
+		D6BA08DD061308D005666DEF /* CalculatorEngine.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = B83B54FD5E196C72BECA9638 /* CalculatorEngine.swift */; };
+		555F19ECA7D179EC8DC6F5FF /* CommunityChatViewModel.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 3301FBC411CBE0230E08F24D /* CommunityChatViewModel.swift */; };
+		4B6116BE099D0ED42DA7A1E9 /* GradeTrackerViewModel.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 6572AF8B65418FCD149904DF /* GradeTrackerViewModel.swift */; };
+		FEDE5F76265C6989D935D390 /* HomeViewModel.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = FD6EC8004613E2987D1DFA8E /* HomeViewModel.swift */; };
+		4EA3D50C02EF8CC61ABC9462 /* ScheduleViewModel.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 38C262ADAB7F3C46ACFAAF1A /* ScheduleViewModel.swift */; };
+		B86BAD916A08002A98482762 /* ShoubraAIViewModel.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = C69CCDA28AB55524582AC319 /* ShoubraAIViewModel.swift */; };
+		322C2C9F29BFA1491035255A /* VoiceNotesViewModel.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 3E5066A2A09DF7B3E12DC9E8 /* VoiceNotesViewModel.swift */; };
+		A085D3171EFD9577EDB7578C /* OrvixEduTests.swift in Sources/Resources */ = {isa = PBXBuildFile; fileRef = D03C5D845C9C3CBF6563C809 /* OrvixEduTests.swift */; };
+		E45D1B532C704B0B94759FD3 /* Assets.xcassets in Sources/Resources */ = {isa = PBXBuildFile; fileRef = F24B6BAE96F8A754923D8AD7 /* Assets.xcassets */; };
+		3E8E5B1CF96C16531DD6A873 /* PrivacyInfo.xcprivacy in Sources/Resources */ = {isa = PBXBuildFile; fileRef = 84753B00436A33CA434BD8EB /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		506C352A6E78A10771084143 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 300C296F8D710B5C94D0227E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4463214C206F029C3B6CF93B;
+			remoteInfo = OrvixEdu;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A802F398D810872E35B7CFFD /* OrvixEdu.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OrvixEdu.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		381FD22967FE9B217DF19A37 /* OrvixEduTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OrvixEduTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		73E10098BF919C9B6B0045D0 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppDelegate.swift"; path = "OrvixEdu/App/AppDelegate.swift"; sourceTree = SOURCE_ROOT; };
+		FA8D9F7CE401A5EB2A316187 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppState.swift"; path = "OrvixEdu/App/AppState.swift"; sourceTree = SOURCE_ROOT; };
+		57508AB2C857581E0546F717 /* OrvixEduApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OrvixEduApp.swift"; path = "OrvixEdu/App/OrvixEduApp.swift"; sourceTree = SOURCE_ROOT; };
+		0AC90394F94D299DC006E7B0 /* AuthOnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AuthOnboardingView.swift"; path = "OrvixEdu/Authentication/AuthOnboardingView.swift"; sourceTree = SOURCE_ROOT; };
+		AA44B97814C36A7C4C88F87F /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AuthViewModel.swift"; path = "OrvixEdu/Authentication/AuthViewModel.swift"; sourceTree = SOURCE_ROOT; };
+		D9E827FDB2943BC65BE96900 /* CommonViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CommonViews.swift"; path = "OrvixEdu/Components/CommonViews.swift"; sourceTree = SOURCE_ROOT; };
+		2773B22E3DCFA18BD05E69C2 /* FileViewerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FileViewerSheet.swift"; path = "OrvixEdu/Components/FileViewerSheet.swift"; sourceTree = SOURCE_ROOT; };
+		801907B7DBC361810F064A82 /* NewFilesSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NewFilesSheet.swift"; path = "OrvixEdu/Components/NewFilesSheet.swift"; sourceTree = SOURCE_ROOT; };
+		60FD735FCEFFE1CA17FA5297 /* ThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ThemeManager.swift"; path = "OrvixEdu/Components/ThemeManager.swift"; sourceTree = SOURCE_ROOT; };
+		DACEFA37B95C8BA415867DDE /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppConfig.swift"; path = "OrvixEdu/Configuration/AppConfig.swift"; sourceTree = SOURCE_ROOT; };
+		6065E334FC107CB6446B52E3 /* AcademicModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AcademicModels.swift"; path = "OrvixEdu/Models/AcademicModels.swift"; sourceTree = SOURCE_ROOT; };
+		4C959F1D2A504E52109178C9 /* AuthModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AuthModels.swift"; path = "OrvixEdu/Models/AuthModels.swift"; sourceTree = SOURCE_ROOT; };
+		A70E325F34999905239B1486 /* FeatureModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FeatureModels.swift"; path = "OrvixEdu/Models/FeatureModels.swift"; sourceTree = SOURCE_ROOT; };
+		0F3679BB737B38C4099173A2 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "APIClient.swift"; path = "OrvixEdu/Networking/APIClient.swift"; sourceTree = SOURCE_ROOT; };
+		D0992EC231691C791B33C97E /* FirebaseRTDBService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FirebaseRTDBService.swift"; path = "OrvixEdu/Networking/FirebaseRTDBService.swift"; sourceTree = SOURCE_ROOT; };
+		C7DBD067885293DAF6F39D43 /* WorkerAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WorkerAPIService.swift"; path = "OrvixEdu/Networking/WorkerAPIService.swift"; sourceTree = SOURCE_ROOT; };
+		E078697DB782B4AAFD10CD0B /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Localization.swift"; path = "OrvixEdu/Resources/Localization.swift"; sourceTree = SOURCE_ROOT; };
+		8164EF3DA00DEC992BBA1957 /* AdminDataTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AdminDataTabView.swift"; path = "OrvixEdu/Screens/Admin/AdminDataTabView.swift"; sourceTree = SOURCE_ROOT; };
+		6359B7C224981E56B5EA5EE5 /* AdminGradesTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AdminGradesTabView.swift"; path = "OrvixEdu/Screens/Admin/AdminGradesTabView.swift"; sourceTree = SOURCE_ROOT; };
+		CBBAED8EC1C2923C0A0CA329 /* AdminManagementTabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AdminManagementTabs.swift"; path = "OrvixEdu/Screens/Admin/AdminManagementTabs.swift"; sourceTree = SOURCE_ROOT; };
+		18FE362BB3B108354F55A990 /* AdminPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AdminPanelView.swift"; path = "OrvixEdu/Screens/Admin/AdminPanelView.swift"; sourceTree = SOURCE_ROOT; };
+		DB5B1D88CA6F9DBCB040A972 /* AttendanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AttendanceView.swift"; path = "OrvixEdu/Screens/AttendanceView.swift"; sourceTree = SOURCE_ROOT; };
+		7F36E47684996BC10BA568EE /* CalculatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CalculatorView.swift"; path = "OrvixEdu/Screens/CalculatorView.swift"; sourceTree = SOURCE_ROOT; };
+		203BADC33978EB6CAFF9572C /* CommunityChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CommunityChatView.swift"; path = "OrvixEdu/Screens/CommunityChatView.swift"; sourceTree = SOURCE_ROOT; };
+		276E6D70201B361302E8A513 /* FavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FavoritesView.swift"; path = "OrvixEdu/Screens/FavoritesView.swift"; sourceTree = SOURCE_ROOT; };
+		25557214BA46F1F2CD6CCCDC /* GradeTrackerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GradeTrackerView.swift"; path = "OrvixEdu/Screens/GradeTrackerView.swift"; sourceTree = SOURCE_ROOT; };
+		237EB24058D21A14E97048FD /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HomeView.swift"; path = "OrvixEdu/Screens/HomeView.swift"; sourceTree = SOURCE_ROOT; };
+		A2EBF44C988287DF7B19211A /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MainTabView.swift"; path = "OrvixEdu/Screens/MainTabView.swift"; sourceTree = SOURCE_ROOT; };
+		081E5194D00245ED9641760B /* OfflineDownloadsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OfflineDownloadsView.swift"; path = "OrvixEdu/Screens/OfflineDownloadsView.swift"; sourceTree = SOURCE_ROOT; };
+		02B42D0D16BA5B8A3FF06BDE /* QuickLinksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "QuickLinksView.swift"; path = "OrvixEdu/Screens/QuickLinksView.swift"; sourceTree = SOURCE_ROOT; };
+		5CD9DC7AF702419BE65C017B /* ScheduleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScheduleView.swift"; path = "OrvixEdu/Screens/ScheduleView.swift"; sourceTree = SOURCE_ROOT; };
+		5812FCFB5DF1FC8E698FB03E /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SettingsView.swift"; path = "OrvixEdu/Screens/SettingsView.swift"; sourceTree = SOURCE_ROOT; };
+		9FBEE6E44089CF5817CD8906 /* ShoubraAIView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ShoubraAIView.swift"; path = "OrvixEdu/Screens/ShoubraAIView.swift"; sourceTree = SOURCE_ROOT; };
+		4D6B8CE3B0F09208BB9CC443 /* TodoListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TodoListView.swift"; path = "OrvixEdu/Screens/TodoListView.swift"; sourceTree = SOURCE_ROOT; };
+		78E7538F68AE15FF925FBC52 /* ToolsHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ToolsHubView.swift"; path = "OrvixEdu/Screens/ToolsHubView.swift"; sourceTree = SOURCE_ROOT; };
+		6915ECE21C33532F30B1B775 /* VoiceNotesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VoiceNotesView.swift"; path = "OrvixEdu/Screens/VoiceNotesView.swift"; sourceTree = SOURCE_ROOT; };
+		FD766623BB28901F6EB6A423 /* VotePollView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VotePollView.swift"; path = "OrvixEdu/Screens/VotePollView.swift"; sourceTree = SOURCE_ROOT; };
+		EB8621AFE4561D94FE676979 /* WeeklyTasksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WeeklyTasksView.swift"; path = "OrvixEdu/Screens/WeeklyTasksView.swift"; sourceTree = SOURCE_ROOT; };
+		ED10414669910F32C0D1CAAF /* BiometricService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BiometricService.swift"; path = "OrvixEdu/Services/BiometricService.swift"; sourceTree = SOURCE_ROOT; };
+		6E4DACA888373A67BE14D5E6 /* DeepLinkRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DeepLinkRouter.swift"; path = "OrvixEdu/Services/DeepLinkRouter.swift"; sourceTree = SOURCE_ROOT; };
+		323C6D03FE20E37E921C2CFB /* HapticService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HapticService.swift"; path = "OrvixEdu/Services/HapticService.swift"; sourceTree = SOURCE_ROOT; };
+		B8AE062178191280563C628F /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "KeychainService.swift"; path = "OrvixEdu/Services/KeychainService.swift"; sourceTree = SOURCE_ROOT; };
+		04227605DA1F2BAC1E46E55D /* NetworkMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NetworkMonitor.swift"; path = "OrvixEdu/Services/NetworkMonitor.swift"; sourceTree = SOURCE_ROOT; };
+		DA64560D9B81EF64900C77CC /* OfflineStorageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OfflineStorageManager.swift"; path = "OrvixEdu/Services/OfflineStorageManager.swift"; sourceTree = SOURCE_ROOT; };
+		85BD304B69A232F69E5C2051 /* PushNotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PushNotificationService.swift"; path = "OrvixEdu/Services/PushNotificationService.swift"; sourceTree = SOURCE_ROOT; };
+		E387B24B9E7F79C55B7EF41D /* AdminViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AdminViewModel.swift"; path = "OrvixEdu/ViewModels/AdminViewModel.swift"; sourceTree = SOURCE_ROOT; };
+		FC75415A096A3D3B556CA0C9 /* AttendanceViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AttendanceViewModel.swift"; path = "OrvixEdu/ViewModels/AttendanceViewModel.swift"; sourceTree = SOURCE_ROOT; };
+		B83B54FD5E196C72BECA9638 /* CalculatorEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CalculatorEngine.swift"; path = "OrvixEdu/ViewModels/CalculatorEngine.swift"; sourceTree = SOURCE_ROOT; };
+		3301FBC411CBE0230E08F24D /* CommunityChatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CommunityChatViewModel.swift"; path = "OrvixEdu/ViewModels/CommunityChatViewModel.swift"; sourceTree = SOURCE_ROOT; };
+		6572AF8B65418FCD149904DF /* GradeTrackerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GradeTrackerViewModel.swift"; path = "OrvixEdu/ViewModels/GradeTrackerViewModel.swift"; sourceTree = SOURCE_ROOT; };
+		FD6EC8004613E2987D1DFA8E /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HomeViewModel.swift"; path = "OrvixEdu/ViewModels/HomeViewModel.swift"; sourceTree = SOURCE_ROOT; };
+		38C262ADAB7F3C46ACFAAF1A /* ScheduleViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScheduleViewModel.swift"; path = "OrvixEdu/ViewModels/ScheduleViewModel.swift"; sourceTree = SOURCE_ROOT; };
+		C69CCDA28AB55524582AC319 /* ShoubraAIViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ShoubraAIViewModel.swift"; path = "OrvixEdu/ViewModels/ShoubraAIViewModel.swift"; sourceTree = SOURCE_ROOT; };
+		3E5066A2A09DF7B3E12DC9E8 /* VoiceNotesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VoiceNotesViewModel.swift"; path = "OrvixEdu/ViewModels/VoiceNotesViewModel.swift"; sourceTree = SOURCE_ROOT; };
+		D03C5D845C9C3CBF6563C809 /* OrvixEduTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OrvixEduTests.swift"; path = "OrvixEduTests/OrvixEduTests.swift"; sourceTree = SOURCE_ROOT; };
+		F24B6BAE96F8A754923D8AD7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "OrvixEdu/Resources/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
+		84753B00436A33CA434BD8EB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = "PrivacyInfo.xcprivacy"; path = "OrvixEdu/Configuration/PrivacyInfo.xcprivacy"; sourceTree = SOURCE_ROOT; };
+		42B56A9405D014D817FAAE01 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "OrvixEdu/Configuration/Info.plist"; sourceTree = SOURCE_ROOT; };
+		B92417E85C3847CD9F85712A /* OrvixEdu.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "OrvixEdu.entitlements"; path = "OrvixEdu/Configuration/OrvixEdu.entitlements"; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0E11BAECE2F0F99D25855549 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A003897F46D862EA69DD8B18 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3C9D7F1ECE6B1C2C05B9A223 = {
+			isa = PBXGroup;
+			children = (
+				22133A75D486FF0F62CDB02D /* OrvixEdu */,
+				EFD9382713A8C296E2EFB736 /* OrvixEduTests */,
+				5ADE8A4128725EB9150C196B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5ADE8A4128725EB9150C196B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A802F398D810872E35B7CFFD /* OrvixEdu.app */,
+				381FD22967FE9B217DF19A37 /* OrvixEduTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		0BEBA5D437EAD44672451FD5 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				73E10098BF919C9B6B0045D0 /* AppDelegate.swift */,
+				FA8D9F7CE401A5EB2A316187 /* AppState.swift */,
+				57508AB2C857581E0546F717 /* OrvixEduApp.swift */,
+			);
+			name = "App";
+			sourceTree = "<group>";
+		};
+		8D3E48D7764B98D8583FE7B7 /* Authentication */ = {
+			isa = PBXGroup;
+			children = (
+				0AC90394F94D299DC006E7B0 /* AuthOnboardingView.swift */,
+				AA44B97814C36A7C4C88F87F /* AuthViewModel.swift */,
+			);
+			name = "Authentication";
+			sourceTree = "<group>";
+		};
+		3EBD60290C9598DDBD826959 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				D9E827FDB2943BC65BE96900 /* CommonViews.swift */,
+				2773B22E3DCFA18BD05E69C2 /* FileViewerSheet.swift */,
+				801907B7DBC361810F064A82 /* NewFilesSheet.swift */,
+				60FD735FCEFFE1CA17FA5297 /* ThemeManager.swift */,
+			);
+			name = "Components";
+			sourceTree = "<group>";
+		};
+		B26310CCCEDB56EEF953EE93 /* Configuration */ = {
+			isa = PBXGroup;
+			children = (
+				DACEFA37B95C8BA415867DDE /* AppConfig.swift */,
+				42B56A9405D014D817FAAE01 /* Info.plist */,
+				B92417E85C3847CD9F85712A /* OrvixEdu.entitlements */,
+				84753B00436A33CA434BD8EB /* PrivacyInfo.xcprivacy */,
+			);
+			name = "Configuration";
+			sourceTree = "<group>";
+		};
+		6B4ECCE0B0BDB6A7DE39DE53 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				6065E334FC107CB6446B52E3 /* AcademicModels.swift */,
+				4C959F1D2A504E52109178C9 /* AuthModels.swift */,
+				A70E325F34999905239B1486 /* FeatureModels.swift */,
+			);
+			name = "Models";
+			sourceTree = "<group>";
+		};
+		DDDC02A7CDE93263B4D887AD /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				0F3679BB737B38C4099173A2 /* APIClient.swift */,
+				D0992EC231691C791B33C97E /* FirebaseRTDBService.swift */,
+				C7DBD067885293DAF6F39D43 /* WorkerAPIService.swift */,
+			);
+			name = "Networking";
+			sourceTree = "<group>";
+		};
+		14124BAB589A2D8BE8C9CD15 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F24B6BAE96F8A754923D8AD7 /* Assets.xcassets */,
+				E078697DB782B4AAFD10CD0B /* Localization.swift */,
+			);
+			name = "Resources";
+			sourceTree = "<group>";
+		};
+		08C802C65DFAFADED0717687 /* Admin */ = {
+			isa = PBXGroup;
+			children = (
+				8164EF3DA00DEC992BBA1957 /* AdminDataTabView.swift */,
+				6359B7C224981E56B5EA5EE5 /* AdminGradesTabView.swift */,
+				CBBAED8EC1C2923C0A0CA329 /* AdminManagementTabs.swift */,
+				18FE362BB3B108354F55A990 /* AdminPanelView.swift */,
+			);
+			name = "Admin";
+			sourceTree = "<group>";
+		};
+		D43B8CCB4DDBB5A629D59D3A /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				08C802C65DFAFADED0717687 /* Admin */,
+				DB5B1D88CA6F9DBCB040A972 /* AttendanceView.swift */,
+				7F36E47684996BC10BA568EE /* CalculatorView.swift */,
+				203BADC33978EB6CAFF9572C /* CommunityChatView.swift */,
+				276E6D70201B361302E8A513 /* FavoritesView.swift */,
+				25557214BA46F1F2CD6CCCDC /* GradeTrackerView.swift */,
+				237EB24058D21A14E97048FD /* HomeView.swift */,
+				A2EBF44C988287DF7B19211A /* MainTabView.swift */,
+				081E5194D00245ED9641760B /* OfflineDownloadsView.swift */,
+				02B42D0D16BA5B8A3FF06BDE /* QuickLinksView.swift */,
+				5CD9DC7AF702419BE65C017B /* ScheduleView.swift */,
+				5812FCFB5DF1FC8E698FB03E /* SettingsView.swift */,
+				9FBEE6E44089CF5817CD8906 /* ShoubraAIView.swift */,
+				4D6B8CE3B0F09208BB9CC443 /* TodoListView.swift */,
+				78E7538F68AE15FF925FBC52 /* ToolsHubView.swift */,
+				6915ECE21C33532F30B1B775 /* VoiceNotesView.swift */,
+				FD766623BB28901F6EB6A423 /* VotePollView.swift */,
+				EB8621AFE4561D94FE676979 /* WeeklyTasksView.swift */,
+			);
+			name = "Screens";
+			sourceTree = "<group>";
+		};
+		43B547C4D048C513F775FDDD /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				ED10414669910F32C0D1CAAF /* BiometricService.swift */,
+				6E4DACA888373A67BE14D5E6 /* DeepLinkRouter.swift */,
+				323C6D03FE20E37E921C2CFB /* HapticService.swift */,
+				B8AE062178191280563C628F /* KeychainService.swift */,
+				04227605DA1F2BAC1E46E55D /* NetworkMonitor.swift */,
+				DA64560D9B81EF64900C77CC /* OfflineStorageManager.swift */,
+				85BD304B69A232F69E5C2051 /* PushNotificationService.swift */,
+			);
+			name = "Services";
+			sourceTree = "<group>";
+		};
+		6EAD6C7BD80BBC26FD3E6EFD /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				E387B24B9E7F79C55B7EF41D /* AdminViewModel.swift */,
+				FC75415A096A3D3B556CA0C9 /* AttendanceViewModel.swift */,
+				B83B54FD5E196C72BECA9638 /* CalculatorEngine.swift */,
+				3301FBC411CBE0230E08F24D /* CommunityChatViewModel.swift */,
+				6572AF8B65418FCD149904DF /* GradeTrackerViewModel.swift */,
+				FD6EC8004613E2987D1DFA8E /* HomeViewModel.swift */,
+				38C262ADAB7F3C46ACFAAF1A /* ScheduleViewModel.swift */,
+				C69CCDA28AB55524582AC319 /* ShoubraAIViewModel.swift */,
+				3E5066A2A09DF7B3E12DC9E8 /* VoiceNotesViewModel.swift */,
+			);
+			name = "ViewModels";
+			sourceTree = "<group>";
+		};
+		22133A75D486FF0F62CDB02D /* OrvixEdu */ = {
+			isa = PBXGroup;
+			children = (
+				0BEBA5D437EAD44672451FD5 /* App */,
+				8D3E48D7764B98D8583FE7B7 /* Authentication */,
+				3EBD60290C9598DDBD826959 /* Components */,
+				B26310CCCEDB56EEF953EE93 /* Configuration */,
+				6B4ECCE0B0BDB6A7DE39DE53 /* Models */,
+				DDDC02A7CDE93263B4D887AD /* Networking */,
+				14124BAB589A2D8BE8C9CD15 /* Resources */,
+				D43B8CCB4DDBB5A629D59D3A /* Screens */,
+				43B547C4D048C513F775FDDD /* Services */,
+				6EAD6C7BD80BBC26FD3E6EFD /* ViewModels */,
+			);
+			name = "OrvixEdu";
+			sourceTree = "<group>";
+		};
+		EFD9382713A8C296E2EFB736 /* OrvixEduTests */ = {
+			isa = PBXGroup;
+			children = (
+				D03C5D845C9C3CBF6563C809 /* OrvixEduTests.swift */,
+			);
+			name = "OrvixEduTests";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4463214C206F029C3B6CF93B /* OrvixEdu */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 167DB007BBECE054C32556F9 /* Build configuration list for PBXNativeTarget "OrvixEdu" */;
+			buildPhases = (
+				19DEBD7C556826355AD3BAB0 /* Sources */,
+				0E11BAECE2F0F99D25855549 /* Frameworks */,
+				A1C095E80DD6ECE2EEB4778A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OrvixEdu;
+			productName = OrvixEdu;
+			productReference = A802F398D810872E35B7CFFD /* OrvixEdu.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A564764398D825A0005ED25C /* OrvixEduTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D677344363170A9F583FCA60 /* Build configuration list for PBXNativeTarget "OrvixEduTests" */;
+			buildPhases = (
+				782885C19E577A5716F50E84 /* Sources */,
+				A003897F46D862EA69DD8B18 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				727E1597EA1C7012F34C885B /* PBXTargetDependency */,
+			);
+			name = OrvixEduTests;
+			productName = OrvixEduTests;
+			productReference = 381FD22967FE9B217DF19A37 /* OrvixEduTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		300C296F8D710B5C94D0227E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = ABB93FBCC15575B117D00B01 /* Build configuration list for PBXProject "OrvixEdu" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				ar,
+				Base,
+			);
+			mainGroup = 3C9D7F1ECE6B1C2C05B9A223;
+			productRefGroup = 5ADE8A4128725EB9150C196B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4463214C206F029C3B6CF93B /* OrvixEdu */,
+				A564764398D825A0005ED25C /* OrvixEduTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A1C095E80DD6ECE2EEB4778A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E45D1B532C704B0B94759FD3 /* Assets.xcassets in Resources */,
+				3E8E5B1CF96C16531DD6A873 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		19DEBD7C556826355AD3BAB0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D8E614D9DCE3498BB11C27B7 /* AppDelegate.swift in Sources */,
+				6A9974B68FEFF2A4DA904DAC /* AppState.swift in Sources */,
+				31B297E9CA5FBC7C7F630CC6 /* OrvixEduApp.swift in Sources */,
+				C7EC6FC2F38E393D9B6CBEB0 /* AuthOnboardingView.swift in Sources */,
+				632DCD981483C11071FBFF97 /* AuthViewModel.swift in Sources */,
+				435F9EC12DB756E14E98D218 /* CommonViews.swift in Sources */,
+				0954CEBF43CAFDA91B538E23 /* FileViewerSheet.swift in Sources */,
+				8730F874FC2531F74991086D /* NewFilesSheet.swift in Sources */,
+				5E47F74A39AB291FE60B181F /* ThemeManager.swift in Sources */,
+				3EF42F33835798C19581166E /* AppConfig.swift in Sources */,
+				FBEE8C7F1D9D199AB565981C /* AcademicModels.swift in Sources */,
+				D38888A102D9D64B3257E26B /* AuthModels.swift in Sources */,
+				988E90F353786876FA4A8DD0 /* FeatureModels.swift in Sources */,
+				8AD6A58D8D008FDD37777B62 /* APIClient.swift in Sources */,
+				BEADF23B14E0BC8EF2AC2D7A /* FirebaseRTDBService.swift in Sources */,
+				C30233EDCB599CF86487AD4B /* WorkerAPIService.swift in Sources */,
+				24F0F9C818D16B7966A4B74C /* Localization.swift in Sources */,
+				E122C365B09007B87A74C882 /* AdminDataTabView.swift in Sources */,
+				832B4856DA660367B252EE03 /* AdminGradesTabView.swift in Sources */,
+				AAD6D6E187A464D5C82BD229 /* AdminManagementTabs.swift in Sources */,
+				37863D583AEAD57E708E296F /* AdminPanelView.swift in Sources */,
+				03F27860504301BDCEDD9134 /* AttendanceView.swift in Sources */,
+				D2AA7063A78B7206D92D3265 /* CalculatorView.swift in Sources */,
+				55E0485080B3CF8D12C88D91 /* CommunityChatView.swift in Sources */,
+				C5FAC4D98BB3FD090730EC0A /* FavoritesView.swift in Sources */,
+				71D258D9C18B6879469B853C /* GradeTrackerView.swift in Sources */,
+				0F6F378E7CE873E39BFD9090 /* HomeView.swift in Sources */,
+				99272FE181D65CBD1FA07504 /* MainTabView.swift in Sources */,
+				EE67C81ED0614ACAB2CD5263 /* OfflineDownloadsView.swift in Sources */,
+				B76CF0A2F7C7373E26DF347F /* QuickLinksView.swift in Sources */,
+				BFDA5D728C6D197823F0830F /* ScheduleView.swift in Sources */,
+				11DD2B4AED421C5051A5317B /* SettingsView.swift in Sources */,
+				1709B52E72DD661DAA9504AC /* ShoubraAIView.swift in Sources */,
+				CEA1227A4A436BF085244FE8 /* TodoListView.swift in Sources */,
+				6A641D4EB2B9B5A0DB6EE23A /* ToolsHubView.swift in Sources */,
+				CA797E8B57023022F5CBA195 /* VoiceNotesView.swift in Sources */,
+				2D9C683E5D8BDD6A43627DA3 /* VotePollView.swift in Sources */,
+				76D655D7E2700365C0061FA7 /* WeeklyTasksView.swift in Sources */,
+				22677DA4A7CBE7216403995A /* BiometricService.swift in Sources */,
+				171CF258515C59E0A451E909 /* DeepLinkRouter.swift in Sources */,
+				34F70357C05FEF05C7CDDC9A /* HapticService.swift in Sources */,
+				AC49BD8C6CD874C832B2859F /* KeychainService.swift in Sources */,
+				3EC6F00B9B30CBC0AC1D8F22 /* NetworkMonitor.swift in Sources */,
+				E2260D1EF217B81F32624FE3 /* OfflineStorageManager.swift in Sources */,
+				C3D026A7EC215102567395C2 /* PushNotificationService.swift in Sources */,
+				EE80069458FEA011E40465BC /* AdminViewModel.swift in Sources */,
+				4F9AB54DA2CED4A243DACF5C /* AttendanceViewModel.swift in Sources */,
+				D6BA08DD061308D005666DEF /* CalculatorEngine.swift in Sources */,
+				555F19ECA7D179EC8DC6F5FF /* CommunityChatViewModel.swift in Sources */,
+				4B6116BE099D0ED42DA7A1E9 /* GradeTrackerViewModel.swift in Sources */,
+				FEDE5F76265C6989D935D390 /* HomeViewModel.swift in Sources */,
+				4EA3D50C02EF8CC61ABC9462 /* ScheduleViewModel.swift in Sources */,
+				B86BAD916A08002A98482762 /* ShoubraAIViewModel.swift in Sources */,
+				322C2C9F29BFA1491035255A /* VoiceNotesViewModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		782885C19E577A5716F50E84 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A085D3171EFD9577EDB7578C /* OrvixEduTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		727E1597EA1C7012F34C885B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4463214C206F029C3B6CF93B /* OrvixEdu */;
+			targetProxy = 506C352A6E78A10771084143 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		21CD0362084C4C1805182B86 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = 2;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.1;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		69EF63CB849EB651056FD304 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = 2;
+				ENABLE_NS_ASSERTIONS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.1;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		E8DD1DE538C9BA97DC940F6C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = OrvixEdu/Configuration/OrvixEdu.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = OrvixEdu/Configuration/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.orvixedu.unibot;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7B33A7483DE4D2C6536F90FE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = OrvixEdu/Configuration/OrvixEdu.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = OrvixEdu/Configuration/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.orvixedu.unibot;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		7673ADA53176EA488ED102E0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.orvixedu.unibot.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OrvixEdu.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OrvixEdu";
+			};
+			name = Debug;
+		};
+		90DB50803256481C0145E3F8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.orvixedu.unibot.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OrvixEdu.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OrvixEdu";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		ABB93FBCC15575B117D00B01 /* Build configuration list for PBXProject "OrvixEdu" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				21CD0362084C4C1805182B86 /* Debug */,
+				69EF63CB849EB651056FD304 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		167DB007BBECE054C32556F9 /* Build configuration list for PBXNativeTarget "OrvixEdu" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E8DD1DE538C9BA97DC940F6C /* Debug */,
+				7B33A7483DE4D2C6536F90FE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D677344363170A9F583FCA60 /* Build configuration list for PBXNativeTarget "OrvixEduTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7673ADA53176EA488ED102E0 /* Debug */,
+				90DB50803256481C0145E3F8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 300C296F8D710B5C94D0227E /* Project object */;
+}

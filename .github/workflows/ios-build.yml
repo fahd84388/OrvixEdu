@@ -1,0 +1,60 @@
+name: iOS Build, Test & Free Artifacts
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-package:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+
+      - name: Run Unit Tests (Simulator)
+        run: |
+          xcodebuild test \
+            -project OrvixEdu.xcodeproj \
+            -scheme OrvixEdu \
+            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Build Simulator App (for Appetize.io Preview)
+        run: |
+          xcodebuild build \
+            -project OrvixEdu.xcodeproj \
+            -scheme OrvixEdu \
+            -configuration Release \
+            -sdk iphonesimulator \
+            -derivedDataPath build/sim \
+            CODE_SIGNING_ALLOWED=NO
+          mkdir -p artifacts
+          cd build/sim/Build/Products/Release-iphonesimulator
+          zip -r "${{ github.workspace }}/artifacts/OrvixEdu-Simulator.app.zip" OrvixEdu.app
+
+      - name: Build Unsigned IPA (for Sideloadly / AltStore Free Install)
+        run: |
+          xcodebuild build \
+            -project OrvixEdu.xcodeproj \
+            -scheme OrvixEdu \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/dev \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+          mkdir -p build/ipa/Payload
+          cp -R build/dev/Build/Products/Release-iphoneos/OrvixEdu.app build/ipa/Payload/
+          cd build/ipa
+          zip -r "${{ github.workspace }}/artifacts/OrvixEdu-Unsigned.ipa" Payload
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: OrvixEdu-Free-Builds
+          path: artifacts/
