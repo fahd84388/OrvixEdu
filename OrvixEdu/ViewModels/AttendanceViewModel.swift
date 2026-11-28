@@ -124,9 +124,13 @@ final class AttendanceViewModel: ObservableObject {
             return
         }
         let codeKey = keyify(code)
-        let profile = (try? await FirebaseRTDBService.shared.fetchAttendanceJSON(scopeKey: appState.scope.scopeKey, path: "attendanceStudents/\(codeKey)"))
-            ?? (try? await FirebaseRTDBService.shared.fetchAttendanceJSON(scopeKey: appState.scope.scopeKey, path: "gradeAuth/\(codeKey)"))
-            ?? [:]
+        let attProfile = try? await FirebaseRTDBService.shared.fetchAttendanceJSON(scopeKey: appState.scope.scopeKey, path: "attendanceStudents/\(codeKey)")
+        let profile: [String: Any]
+        if let attProfile {
+            profile = attProfile
+        } else {
+            profile = (try? await FirebaseRTDBService.shared.fetchAttendanceJSON(scopeKey: appState.scope.scopeKey, path: "gradeAuth/\(codeKey)")) ?? [:]
+        }
         let studentNo = (profile["number"] as? Int) ?? (profile["studentNo"] as? Int) ?? 0
         guard studentNo > 0 else {
             studentSessions = []
