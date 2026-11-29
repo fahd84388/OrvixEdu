@@ -32,7 +32,16 @@ struct HomeView: View {
                             }
 
                             let subjects = appState.config.database.keys.sorted()
-                            if subjects.isEmpty {
+                            if subjects.isEmpty && appState.isSyncing {
+                                VStack(spacing: 12) {
+                                    ProgressView()
+                                    Text(appState.t("loading"))
+                                        .font(.caption)
+                                        .foregroundStyle(theme.textSecondary)
+                                }
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 48)
+                            } else if subjects.isEmpty {
                                 OrvixEmptyState(
                                     systemImage: "books.vertical",
                                     title: appState.t("home_no_subjects"),
@@ -84,6 +93,13 @@ struct HomeView: View {
             }
             .onChange(of: appState.config.database) { _, newDB in
                 vm.syncSelection(with: newDB)
+            }
+            .onChange(of: appState.scope.scopeKey) { _, _ in
+                vm.folderStack = []
+                vm.searchQuery = ""
+                vm.selectedSubject = nil
+                vm.selectedDoctor = nil
+                vm.syncSelection(with: appState.config.database)
             }
             .onChange(of: router.pendingSubject) { _, _ in
                 consumePendingDeepLink()

@@ -343,12 +343,23 @@ struct ScopeSelectorSheet: View {
     @EnvironmentObject private var appState: AppState
     @Environment(\.dismiss) private var dismiss
 
-    @State private var department: String = AcademicScope.defaultScope.department
+    @State private var department: String = AcademicScope.canonicalDisplayDepartment(for: AcademicScope.defaultScope.department)
     @State private var year: String = AcademicScope.defaultScope.year
     @State private var term: String = AcademicScope.defaultScope.term
+    @State private var cloudScopeKeys: [String] = []
+    @State private var isCheckingScopes: Bool = false
 
     private var theme: AppTheme {
         AppTheme(isDark: appState.isDarkMode, accent: Color(hex: appState.accentHex))
+    }
+
+    private var previewScope: AcademicScope {
+        AcademicScope(
+            department: department,
+            program: nil,
+            year: AcademicScope.isPreparatory(department) ? "prep" : year,
+            term: term
+        )
     }
 
     var body: some View {
@@ -378,6 +389,62 @@ struct ScopeSelectorSheet: View {
                     }
                     .pickerStyle(.segmented)
                 }
+
+                Section(appState.language == .arabic ? "معاينة النطاق المختار" : "Selected Scope Preview") {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(previewScope.displayBotName)
+                                .font(.headline)
+                            Text(previewScope.scopeKey)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        if isCheckingScopes {
+                            ProgressView().scaleEffect(0.8)
+                        } else if !cloudScopeKeys.isEmpty {
+                            let exists = cloudScopeKeys.contains(previewScope.scopeKey)
+                            Text(exists ? (appState.language == .arabic ? "متاح ✅" : "Available ✅")
+                                        : (appState.language == .arabic ? "جديد / فارغ" : "Empty"))
+                                .font(.caption.weight(.bold))
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 4)
+                                .background((exists ? Color.green : Color.orange).opacity(0.16))
+                                .foregroundStyle(exists ? .green : .orange)
+                                .clipShape(Capsule())
+                        }
+                    }
+                }
+
+                if !cloudScopeKeys.isEmpty {
+                    Section(appState.language == .arabic ? "الأقسام النشطة على السحابة" : "Active Cloud Scopes") {
+                        ForEach(cloudScopeKeys, id: \.self) { key in
+                            Button {
+                                let parsed = AcademicScope(scopeKey: key)
+                                department = parsed.department
+                                year = parsed.year == "prep" ? "first" : parsed.year
+                                term = parsed.term
+                                HapticService.selection()
+                            } label: {
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(AcademicScope.buildDisplayName(scopeKey: key))
+                                            .font(.subheadline.weight(.semibold))
+                                            .foregroundStyle(.primary)
+                                        Text(key)
+                                            .font(.caption2)
+                                            .foregroundStyle(.secondary)
+                                    }
+                                    Spacer()
+                                    if previewScope.scopeKey == key {
+                                        Image(systemName: "checkmark.circle.fill")
+                                            .foregroundStyle(theme.accent)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
             .navigationTitle(appState.t("scope_title"))
             .toolbar {
@@ -386,13 +453,7 @@ struct ScopeSelectorSheet: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(appState.t("scope_continue")) {
-                        let newScope = AcademicScope(
-                            department: department,
-                            program: nil,
-                            year: AcademicScope.isPreparatory(department) ? "prep" : year,
-                            term: term
-                        )
-                        appState.applyScope(newScope)
+                        appState.applyScope(previewScope)
                         HapticService.notify(.success)
                         dismiss()
                     }
@@ -400,9 +461,14 @@ struct ScopeSelectorSheet: View {
                 }
             }
             .onAppear {
-                department = appState.scope.department
-                year = appState.scope.year == "prep" ? "first" : appState.scope.year
-                term = appState.scope.term
+                department = AcademicScope.canonicalDisplayDepartment(for: appState.scope.department)
+                year = appState.scope.year == "prep" ? "first" : (appState.scope.year.isEmpty ? "second" : appState.scope.year)
+                term = appState.scope.term.isEmpty ? "term2" : appState.scope.term
+            }
+            .task {
+                isCheckingScopes = true
+                cloudScopeKeys = (try? await FirebaseRTDBService.shared.fetchAllScopeKeys()) ?? []
+                isCheckingScopes = false
             }
         }
     }

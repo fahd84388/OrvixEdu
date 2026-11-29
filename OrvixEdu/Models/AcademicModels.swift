@@ -80,6 +80,7 @@ struct WeeklyTaskItem: Identifiable, Codable, Equatable {
     var link: String?
     var active: Bool?
     var createdAt: Double?
+    var createdAtText: String?
 }
 
 struct AdminEntry: Codable, Equatable {
@@ -109,6 +110,7 @@ struct ScopeConfig: Codable {
     var generalBroadcast: GeneralBroadcast = GeneralBroadcast()
     var quickLinks: [QuickLinkItem] = []
     var activePoll: ActivePoll?
+    var weeklyTaskSections: [String] = []
     var weeklyTasks: [String: [WeeklyTaskItem]] = [:]
     var gradeConfig: [String: Int] = [:]
     var database: [String: SubjectNode] = [:]

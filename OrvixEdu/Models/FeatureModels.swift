@@ -8,6 +8,33 @@ struct GradeAuthRecord: Codable {
     var number: Int?
     var studentNo: Int?
     var code: String?
+
+    init(passHash: String? = nil, failedAttempts: Int? = nil, lockUntil: Double? = nil, number: Int? = nil, studentNo: Int? = nil, code: String? = nil) {
+        self.passHash = passHash
+        self.failedAttempts = failedAttempts
+        self.lockUntil = lockUntil
+        self.number = number
+        self.studentNo = studentNo
+        self.code = code
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        passHash = try? c.decode(String.self, forKey: .passHash)
+        failedAttempts = try? c.decode(Int.self, forKey: .failedAttempts)
+        lockUntil = try? c.decode(Double.self, forKey: .lockUntil)
+        code = try? c.decode(String.self, forKey: .code)
+        if let n = try? c.decode(Int.self, forKey: .number) {
+            number = n
+        } else if let s = try? c.decode(String.self, forKey: .number) {
+            number = Int(s)
+        }
+        if let sn = try? c.decode(Int.self, forKey: .studentNo) {
+            studentNo = sn
+        } else if let s = try? c.decode(String.self, forKey: .studentNo) {
+            studentNo = Int(s)
+        }
+    }
 }
 
 struct GradeAuditEntry: Identifiable, Codable {
@@ -74,6 +101,50 @@ struct ScheduleItem: Identifiable, Codable, Equatable {
     var to: String
     var period: Int
     var isActivity: Bool?
+
+    init(
+        id: String,
+        type: String,
+        sec: String? = nil,
+        subject: String,
+        doctor: String? = nil,
+        hall: String? = nil,
+        from: String,
+        to: String,
+        period: Int = 1,
+        isActivity: Bool? = nil
+    ) {
+        self.id = id
+        self.type = type
+        self.sec = sec
+        self.subject = subject
+        self.doctor = doctor
+        self.hall = hall
+        self.from = from
+        self.to = to
+        self.period = period
+        self.isActivity = isActivity
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = (try? c.decode(String.self, forKey: .id)) ?? UUID().uuidString
+        type = (try? c.decode(String.self, forKey: .type)) ?? "lecture"
+        sec = try? c.decode(String.self, forKey: .sec)
+        subject = (try? c.decode(String.self, forKey: .subject)) ?? ""
+        doctor = try? c.decode(String.self, forKey: .doctor)
+        hall = try? c.decode(String.self, forKey: .hall)
+        from = (try? c.decode(String.self, forKey: .from)) ?? ""
+        to = (try? c.decode(String.self, forKey: .to)) ?? ""
+        if let p = try? c.decode(Int.self, forKey: .period) {
+            period = p
+        } else if let pStr = try? c.decode(String.self, forKey: .period), let p = Int(pStr) {
+            period = p
+        } else {
+            period = 1
+        }
+        isActivity = try? c.decode(Bool.self, forKey: .isActivity)
+    }
 }
 
 struct SimpleScheduleItem: Identifiable, Codable, Equatable {
@@ -87,6 +158,8 @@ struct SimpleScheduleItem: Identifiable, Codable, Equatable {
 
 struct ScheduleBundle: Codable {
     var meta: ScheduleMeta?
+    var boards: [ScheduleBoard]?
+    var activeBoard: String?
     var data: [String: [ScheduleItem]]?
     var simpleData: [String: [SimpleScheduleItem]]?
 }

@@ -14,7 +14,9 @@ struct WeeklyTasksView: View {
     @State private var isSaving = false
     @State private var safariURL: URL?
 
-    private let sections = ["1", "2", "3", "4", "5", "6"]
+    private var sections: [String] {
+        appState.config.weeklyTaskSections.isEmpty ? ["1", "2", "3", "4", "5", "6"] : appState.config.weeklyTaskSections
+    }
 
     private var theme: AppTheme {
         AppTheme(isDark: appState.isDarkMode, accent: Color(hex: appState.accentHex))

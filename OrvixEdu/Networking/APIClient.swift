@@ -91,7 +91,7 @@ final class APIClient {
         allHeaders["Content-Type"] = "application/json"
         let body = try JSONSerialization.data(withJSONObject: payload)
         let (data, http) = try await requestData(url: url, method: "POST", headers: allHeaders, body: body, timeout: timeout)
-        let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
+        let json = (try? JSONSerialization.jsonObject(with: data, options: [.allowFragments])) as? [String: Any] ?? [:]
         if !(200...299).contains(http.statusCode) {
             let errMsg = (json["error"] as? String) ?? (json["message"] as? String) ?? "HTTP \(http.statusCode)"
             throw APIError.httpError(http.statusCode, errMsg)
@@ -130,7 +130,7 @@ final class APIClient {
             body: body,
             timeout: timeout
         )
-        let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
+        let json = (try? JSONSerialization.jsonObject(with: data, options: [.allowFragments])) as? [String: Any] ?? [:]
         if !(200...299).contains(http.statusCode) {
             let errMsg = (json["error"] as? String) ?? (json["message"] as? String) ?? "Upload rejected (HTTP \(http.statusCode))"
             throw APIError.httpError(http.statusCode, errMsg)
@@ -139,7 +139,7 @@ final class APIClient {
     }
 
     private func extractErrorMessage(from data: Data) -> String? {
-        if let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
+        if let obj = try? JSONSerialization.jsonObject(with: data, options: [.allowFragments]) as? [String: Any] {
             return (obj["error"] as? String) ?? (obj["message"] as? String)
         }
         return nil

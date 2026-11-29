@@ -28,6 +28,7 @@ final class AppState: ObservableObject {
 
     private var syncTimer: Timer?
     private var lastConfigHash: Int?
+    private var syncGeneration: Int = 0
     private let defaults = UserDefaults.standard
 
     private let authStorageKey = "orvix_user_auth_v1"
@@ -105,7 +106,7 @@ final class AppState: ObservableObject {
             }
             loadCachedConfigForCurrentScope()
             await refreshUserFromCloud()
-            await fetchConfigNow()
+            await fetchConfigNow(force: true)
             startPeriodicSync()
             await PushNotificationService.shared.requestPermissionAndRegister()
         } else {
@@ -178,7 +179,7 @@ final class AppState: ObservableObject {
         loadCachedConfigForCurrentScope()
         startPeriodicSync()
         Task {
-            await fetchConfigNow()
+            await fetchConfigNow(force: true)
             await PushNotificationService.shared.requestPermissionAndRegister()
         }
     }
@@ -214,12 +215,14 @@ final class AppState: ObservableObject {
             }
         }
         lastConfigHash = nil
+        syncGeneration += 1
+        config = ScopeConfig(botName: normalized.displayBotName)
         loadDarkModeForScope()
         loadFavoritesForScope()
         loadNewFilesToggleForScope()
         loadCachedConfigForCurrentScope()
         Task {
-            await fetchConfigNow()
+            await fetchConfigNow(force: true)
             if migratePush && oldKey != normalized.scopeKey {
                 await PushNotificationService.shared.syncTokenToWorker(
                     scopeKey: normalized.scopeKey,
@@ -361,15 +364,22 @@ final class AppState: ObservableObject {
         syncTimer = nil
     }
 
-    func fetchConfigNow() async {
+    func fetchConfigNow(force: Bool = false) async {
         guard NetworkMonitor.shared.isConnected else { return }
-        guard !isSyncing else { return }
+        if !force && isSyncing { return }
+        let targetScopeKey = scope.scopeKey
+        let targetGen = syncGeneration
         isSyncing = true
-        defer { isSyncing = false }
+        defer {
+            if syncGeneration == targetGen {
+                isSyncing = false
+            }
+        }
 
         do {
-            let (fetched, hash) = try await FirebaseRTDBService.shared.fetchScopeConfig(scopeKey: scope.scopeKey)
-            if hash != lastConfigHash {
+            let (fetched, hash) = try await FirebaseRTDBService.shared.fetchScopeConfig(scopeKey: targetScopeKey)
+            guard scope.scopeKey == targetScopeKey, syncGeneration == targetGen else { return }
+            if force || hash != lastConfigHash {
                 lastConfigHash = hash
                 config = fetched
                 saveCachedConfig(fetched)

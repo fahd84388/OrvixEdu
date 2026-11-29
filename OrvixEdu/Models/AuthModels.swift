@@ -94,6 +94,33 @@ struct AcademicScope: Codable, Equatable, Hashable {
         return "ميكانيكا"
     }
 
+    static func canonicalDisplayDepartment(for rawDepartment: String) -> String {
+        if allDepartments.contains(rawDepartment) {
+            return rawDepartment
+        }
+        switch mapDepartmentToKey(rawDepartment) {
+        case "اعدادي": return "اعدادي عام (Preparatory)"
+        case "كهرباء": return "هندسة كهربائية (Electrical)"
+        case "اتصالات": return "هندسة الاتصالات والإلكترونيات (Communications & Electronics)"
+        case "عمارة": return "هندسة معمارية (Architectural)"
+        case "مدني": return "هندسة مدنية (Civil)"
+        default: return "هندسة ميكانيكية (Mechanical)"
+        }
+    }
+
+    init(scopeKey: String) {
+        let parts = scopeKey.components(separatedBy: "__")
+        let dep = parts.indices.contains(0) ? parts[0] : "ميكانيكا"
+        let yr = parts.indices.contains(1) ? parts[1] : "second"
+        let tm = parts.indices.contains(2) ? parts[2] : "term2"
+        self.init(
+            department: Self.canonicalDisplayDepartment(for: dep),
+            program: nil,
+            year: dep == "اعدادي" ? "prep" : yr,
+            term: tm
+        )
+    }
+
     var scopeKey: String {
         let depKey = Self.mapDepartmentToKey(department)
         let isPrep = depKey == "اعدادي" || year.lowercased() == "prep"

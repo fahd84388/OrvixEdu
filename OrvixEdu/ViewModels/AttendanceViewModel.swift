@@ -38,9 +38,16 @@ final class AttendanceViewModel: ObservableObject {
         "\(basePath)/\(dateString)"
     }
 
+    private func parseInt(_ raw: Any?) -> Int {
+        if let n = raw as? NSNumber { return n.intValue }
+        if let s = raw as? String, let v = Int(s.trimmingCharacters(in: .whitespacesAndNewlines)) { return v }
+        return 0
+    }
+
     func load(appState: AppState) async {
-        if selectedSubject.isEmpty {
-            selectedSubject = appState.config.database.keys.sorted().first ?? ""
+        let subjects = appState.config.database.keys.sorted()
+        if selectedSubject.isEmpty || !subjects.contains(selectedSubject) {
+            selectedSubject = subjects.first ?? ""
         }
         guard !selectedSubject.isEmpty else { return }
         if appState.hasAdminAccess {
@@ -92,7 +99,7 @@ final class AttendanceViewModel: ObservableObject {
         var rows: [[String]] = [["number", "code"] + dates]
         let parsedStudents: [(num: Int, code: String)] = students.values.compactMap { val in
             guard let obj = val as? [String: Any] else { return nil }
-            let n = (obj["number"] as? Int) ?? (obj["studentNo"] as? Int) ?? 0
+            let n = parseInt(obj["number"]) > 0 ? parseInt(obj["number"]) : parseInt(obj["studentNo"])
             let c = (obj["code"] as? String) ?? (obj["studentCode"] as? String) ?? ""
             guard n > 0, !c.isEmpty else { return nil }
             return (n, c)
@@ -131,7 +138,7 @@ final class AttendanceViewModel: ObservableObject {
         } else {
             profile = (try? await FirebaseRTDBService.shared.fetchAttendanceJSON(scopeKey: appState.scope.scopeKey, path: "gradeAuth/\(codeKey)")) ?? [:]
         }
-        let studentNo = (profile["number"] as? Int) ?? (profile["studentNo"] as? Int) ?? 0
+        let studentNo = parseInt(profile["number"]) > 0 ? parseInt(profile["number"]) : parseInt(profile["studentNo"])
         guard studentNo > 0 else {
             studentSessions = []
             statusText = "Student number not linked yet."

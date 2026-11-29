@@ -148,6 +148,10 @@ struct ShoubraAIView: View {
                 let idKey = appState.user?.safeUsernameKey ?? "guest"
                 vm.configure(scopeKey: appState.scope.scopeKey, identityKey: idKey)
             }
+            .onChange(of: appState.scope.scopeKey) { _, newKey in
+                let idKey = appState.user?.safeUsernameKey ?? "guest"
+                vm.configure(scopeKey: newKey, identityKey: idKey)
+            }
         }
     }
 

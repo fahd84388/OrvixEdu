@@ -83,4 +83,47 @@ final class OrvixEduTests: XCTestCase {
             XCTAssertEqual(dl?.absoluteString, "https://drive.usercontent.google.com/download?id=1AbCdEfGhI&export=download&confirm=t")
         }
     }
+
+    func testScopeURLSinglePercentEncoding() {
+        let url = FirebaseRTDBService.shared.scopeBaseURL(scopeKey: "ميكانيكا__second__term2").appendingPathComponent(".json")
+        let abs = url.absoluteString
+        XCTAssertFalse(abs.contains("%25"), "Scope URL must not be double percent-encoded: \(abs)")
+        XCTAssertTrue(abs.hasSuffix("/scopes/%D9%85%D9%8A%D9%83%D8%A7%D9%86%D9%8A%D9%83%D8%A7__second__term2/.json"))
+    }
+
+    func testCanonicalDepartmentMapping() {
+        XCTAssertEqual(AcademicScope.canonicalDisplayDepartment(for: "ميكانيكا"), "هندسة ميكانيكية (Mechanical)")
+        XCTAssertEqual(AcademicScope.canonicalDisplayDepartment(for: "اتصالات"), "هندسة الاتصالات والإلكترونيات (Communications & Electronics)")
+        XCTAssertEqual(AcademicScope.canonicalDisplayDepartment(for: "اعدادي"), "اعدادي عام (Preparatory)")
+        let parsed = AcademicScope(scopeKey: "اتصالات__first__term1")
+        XCTAssertEqual(parsed.scopeKey, "اتصالات__first__term1")
+        XCTAssertEqual(parsed.displayBotName, "1st COMM T1")
+    }
+
+    func testLiveFirebaseShapesParsing() throws {
+        let raw: [String: Any] = [
+            "botName": "2nd MEC T2",
+            "activePoll": ["question": "", "options": [], "endsAt": 0, "ended": true],
+            "quickLinks": [["id": 1777575710355, "icon": "🌐", "title": "Portal", "url": "https://myu.bu.edu.eg/"]],
+            "weeklyTasks": [
+                "sections": ["1", "2", "3"],
+                "tasks": [
+                    "1": [["text": "Sheet 1", "createdAt": "30/04/2026, 21:35:41", "deadline": "2026-05-03T00:00", "active": true]]
+                ]
+            ]
+        ]
+        let cfg = FirebaseRTDBService.shared.parseScopeConfig(from: raw, scopeKey: "ميكانيكا__second__term2")
+        XCTAssertNil(cfg.activePoll)
+        XCTAssertEqual(cfg.quickLinks.count, 1)
+        XCTAssertEqual(cfg.weeklyTaskSections, ["1", "2", "3"])
+        XCTAssertEqual(cfg.weeklyTasks["1"]?.first?.text, "Sheet 1")
+        XCTAssertEqual(cfg.weeklyTasks["1"]?.first?.createdAtText, "30/04/2026, 21:35:41")
+
+        let sbJSON = """
+        {"activeBoard":"lectures","boards":[{"id":"lectures","name":"جدول المحاضرات","type":"lecture"}],"meta":{"days":["الأحد"],"sections":["1"]},"data":{"الأحد":[{"id":"a1","type":"lecture","subject":"Heat Transfer","from":"9:00 ص","to":"10:30 ص"}]}}
+        """.data(using: .utf8)!
+        let bundle = try JSONDecoder().decode(ScheduleBundle.self, from: sbJSON)
+        XCTAssertEqual(bundle.boards?.first?.id, "lectures")
+        XCTAssertEqual(bundle.data?["الأحد"]?.first?.period, 1)
+    }
 }

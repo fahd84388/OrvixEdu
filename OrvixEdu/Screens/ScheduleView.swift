@@ -95,6 +95,12 @@ struct ScheduleView: View {
                 await vm.load(scopeKey: appState.scope.scopeKey)
                 vm.startAutoSync(scopeKey: appState.scope.scopeKey)
             }
+            .onChange(of: appState.scope.scopeKey) { _, newKey in
+                Task {
+                    await vm.load(scopeKey: newKey)
+                    vm.startAutoSync(scopeKey: newKey)
+                }
+            }
             .onDisappear { vm.stopAutoSync() }
         }
     }

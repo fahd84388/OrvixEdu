@@ -19,7 +19,9 @@ struct VotePollView: View {
                 theme.background.ignoresSafeArea()
 
                 ScrollView {
-                    if let poll = appState.config.activePoll {
+                    if let poll = appState.config.activePoll,
+                       !poll.question.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                       !poll.options.isEmpty {
                         pollContent(poll)
                     } else {
                         OrvixEmptyState(

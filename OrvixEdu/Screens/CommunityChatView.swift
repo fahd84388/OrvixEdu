@@ -105,6 +105,10 @@ struct CommunityChatView: View {
             .task {
                 await vm.onOpen(appState: appState)
             }
+            .onChange(of: appState.scope.scopeKey) { _, _ in
+                vm.selectedGroupId = "general"
+                Task { await vm.onOpen(appState: appState) }
+            }
             .onDisappear { vm.onClose() }
         }
     }

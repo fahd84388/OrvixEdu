@@ -8,9 +8,13 @@ final class FirebaseRTDBService {
 
     private init() {}
 
+    private func safeSegment(_ key: String) -> String {
+        key.replacingOccurrences(of: "/", with: "_")
+    }
+
     func scopeBaseURL(scopeKey: String) -> URL {
-        let encoded = scopeKey.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? scopeKey
-        return AppConfig.firebaseRootURL.appendingPathComponent("scopes").appendingPathComponent(encoded)
+        // Note: URL.appendingPathComponent automatically percent-encodes Unicode path segments once.
+        AppConfig.firebaseRootURL.appendingPathComponent("scopes").appendingPathComponent(safeSegment(scopeKey))
     }
 
     // MARK: - Scope Config & Database
@@ -20,7 +24,10 @@ final class FirebaseRTDBService {
         guard (200...299).contains(http.statusCode) else {
             throw APIError.httpError(http.statusCode, "Failed to sync scope data")
         }
-        let rawObj = try JSONSerialization.jsonObject(with: data)
+        let rawObj = try JSONSerialization.jsonObject(with: data, options: [.allowFragments])
+        if rawObj is NSNull {
+            return (ScopeConfig(botName: AcademicScope.buildDisplayName(scopeKey: scopeKey)), data.hashValue)
+        }
         let parsed = parseScopeConfig(from: rawObj, scopeKey: scopeKey)
         return (parsed, data.hashValue)
     }
@@ -32,22 +39,20 @@ final class FirebaseRTDBService {
         guard (200...299).contains(http.statusCode) else {
             throw APIError.httpError(http.statusCode, "Failed to list scopes")
         }
-        let dict = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
+        let dict = (try? JSONSerialization.jsonObject(with: data, options: [.allowFragments])) as? [String: Any] ?? [:]
         return Array(dict.keys).sorted()
     }
 
     func fetchUserCloudProfile(safeUsername: String) async throws -> [String: Any]? {
-        let encoded = safeUsername.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? safeUsername
-        let url = AppConfig.firebaseRootURL.appendingPathComponent("orvix_students").appendingPathComponent("\(encoded).json")
+        let url = AppConfig.firebaseRootURL.appendingPathComponent("orvix_students").appendingPathComponent("\(safeSegment(safeUsername)).json")
         let (data, http) = try await client.requestData(url: url)
         guard (200...299).contains(http.statusCode) else { return nil }
-        return (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+        return (try? JSONSerialization.jsonObject(with: data, options: [.allowFragments])) as? [String: Any]
     }
 
     // MARK: - Grade Tracker REST
     func fetchGradeAuth(scopeKey: String, studentCodeKey: String) async throws -> GradeAuthRecord? {
-        let encoded = studentCodeKey.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? studentCodeKey
-        let url = scopeBaseURL(scopeKey: scopeKey).appendingPathComponent("gradeAuth").appendingPathComponent("\(encoded).json")
+        let url = scopeBaseURL(scopeKey: scopeKey).appendingPathComponent("gradeAuth").appendingPathComponent("\(safeSegment(studentCodeKey)).json")
         let (data, http) = try await client.requestData(url: url)
         guard (200...299).contains(http.statusCode) else { return nil }
         if String(data: data, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines) == "null" { return nil }
@@ -55,15 +60,13 @@ final class FirebaseRTDBService {
     }
 
     func patchGradeAuth(scopeKey: String, studentCodeKey: String, updates: [String: Any]) async throws {
-        let encoded = studentCodeKey.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? studentCodeKey
-        let url = scopeBaseURL(scopeKey: scopeKey).appendingPathComponent("gradeAuth").appendingPathComponent("\(encoded).json")
+        let url = scopeBaseURL(scopeKey: scopeKey).appendingPathComponent("gradeAuth").appendingPathComponent("\(safeSegment(studentCodeKey)).json")
         let body = try JSONSerialization.data(withJSONObject: updates)
         _ = try await client.requestData(url: url, method: "PATCH", headers: ["Content-Type": "application/json"], body: body)
     }
 
     func fetchStudentGrades(scopeKey: String, studentCodeKey: String) async throws -> [String: Double] {
-        let encoded = studentCodeKey.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? studentCodeKey
-        let scoresURL = scopeBaseURL(scopeKey: scopeKey).appendingPathComponent("gradeRecords").appendingPathComponent("\(encoded).json")
+        let scoresURL = scopeBaseURL(scopeKey: scopeKey).appendingPathComponent("gradeRecords").appendingPathComponent("\(safeSegment(studentCodeKey)).json")
         let releaseURL = scopeBaseURL(scopeKey: scopeKey).appendingPathComponent("gradeRelease.json")
 
         async let scoresTask = client.requestData(url: scoresURL)
@@ -72,26 +75,23 @@ final class FirebaseRTDBService {
         let (scoresData, _) = try await scoresTask
         let (releaseData, _) = try await releaseTask
 
-        let scoresObj = (try? JSONSerialization.jsonObject(with: scoresData)) as? [String: Any] ?? [:]
-        let releaseObj = (try? JSONSerialization.jsonObject(with: releaseData)) as? [String: Any] ?? [:]
+        let scoresObj = (try? JSONSerialization.jsonObject(with: scoresData, options: [.allowFragments])) as? [String: Any] ?? [:]
+        let releaseObj = (try? JSONSerialization.jsonObject(with: releaseData, options: [.allowFragments])) as? [String: Any] ?? [:]
 
         var filtered: [String: Double] = [:]
         for (subjectKey, val) in scoresObj {
             if let released = releaseObj[subjectKey] as? Bool, released == false {
                 continue
             }
-            if let num = val as? Double {
-                filtered[subjectKey] = num
-            } else if let num = val as? Int {
-                filtered[subjectKey] = Double(num)
+            if let num = val as? NSNumber {
+                filtered[subjectKey] = num.doubleValue
             }
         }
         return filtered
     }
 
     func fetchGradeReleaseState(scopeKey: String, subjectKey: String) async throws -> Bool {
-        let encoded = subjectKey.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? subjectKey
-        let url = scopeBaseURL(scopeKey: scopeKey).appendingPathComponent("gradeRelease").appendingPathComponent("\(encoded).json")
+        let url = scopeBaseURL(scopeKey: scopeKey).appendingPathComponent("gradeRelease").appendingPathComponent("\(safeSegment(subjectKey)).json")
         let (data, _) = try await client.requestData(url: url)
         let str = String(data: data, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines)
         return str != "false"
@@ -100,7 +100,7 @@ final class FirebaseRTDBService {
     func fetchGradeAudit(scopeKey: String) async throws -> [GradeAuditEntry] {
         let url = scopeBaseURL(scopeKey: scopeKey).appendingPathComponent("gradeAudit.json")
         let (data, _) = try await client.requestData(url: url)
-        let dict = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
+        let dict = (try? JSONSerialization.jsonObject(with: data, options: [.allowFragments])) as? [String: Any] ?? [:]
         let list: [GradeAuditEntry] = dict.values.compactMap { raw in
             guard let itemData = try? JSONSerialization.data(withJSONObject: raw) else { return nil }
             return try? JSONDecoder().decode(GradeAuditEntry.self, from: itemData)
@@ -109,16 +109,15 @@ final class FirebaseRTDBService {
     }
 
     func fetchGradeSnapshots(scopeKey: String, subjectKey: String) async throws -> [GradeSnapshotEntry] {
-        let encoded = subjectKey.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? subjectKey
-        let url = scopeBaseURL(scopeKey: scopeKey).appendingPathComponent("gradeSnapshots").appendingPathComponent("\(encoded).json")
+        let url = scopeBaseURL(scopeKey: scopeKey).appendingPathComponent("gradeSnapshots").appendingPathComponent("\(safeSegment(subjectKey)).json")
         let (data, _) = try await client.requestData(url: url)
-        let dict = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
+        let dict = (try? JSONSerialization.jsonObject(with: data, options: [.allowFragments])) as? [String: Any] ?? [:]
         var items: [GradeSnapshotEntry] = []
         for (k, v) in dict {
             guard let obj = v as? [String: Any] else { continue }
             items.append(GradeSnapshotEntry(
                 id: k,
-                ts: obj["ts"] as? Double,
+                ts: (obj["ts"] as? NSNumber)?.doubleValue,
                 time: obj["time"] as? String,
                 data: obj["data"] as? [String: Double]
             ))
@@ -129,14 +128,13 @@ final class FirebaseRTDBService {
     func fetchAllGradeRecords(scopeKey: String) async throws -> [String: [String: Double]] {
         let url = scopeBaseURL(scopeKey: scopeKey).appendingPathComponent("gradeRecords.json")
         let (data, _) = try await client.requestData(url: url)
-        let dict = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
+        let dict = (try? JSONSerialization.jsonObject(with: data, options: [.allowFragments])) as? [String: Any] ?? [:]
         var result: [String: [String: Double]] = [:]
         for (codeKey, v) in dict {
             if let subMap = v as? [String: Any] {
                 var parsed: [String: Double] = [:]
                 for (sk, sv) in subMap {
-                    if let d = sv as? Double { parsed[sk] = d }
-                    else if let i = sv as? Int { parsed[sk] = Double(i) }
+                    if let n = sv as? NSNumber { parsed[sk] = n.doubleValue }
                 }
                 result[codeKey] = parsed
             }
@@ -157,7 +155,7 @@ final class FirebaseRTDBService {
             url = url.appendingPathComponent(".json")
         }
         let (data, _) = try await client.requestData(url: url)
-        return (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+        return (try? JSONSerialization.jsonObject(with: data, options: [.allowFragments])) as? [String: Any]
     }
 
     func patchScopeRoot(scopeKey: String, updates: [String: Any]) async throws {
@@ -174,8 +172,16 @@ final class FirebaseRTDBService {
         let bundleURL = scopeBaseURL(scopeKey: scopeKey).appendingPathComponent("sch_bundle.json")
         let (data, http) = try await client.requestData(url: bundleURL)
         if (200...299).contains(http.statusCode),
-           let bundle = try? JSONDecoder().decode(ScheduleBundle.self, from: data),
-           bundle.data != nil || bundle.meta != nil {
+           var bundle = try? JSONDecoder().decode(ScheduleBundle.self, from: data),
+           bundle.data != nil || bundle.meta != nil || bundle.boards != nil {
+            var meta = bundle.meta ?? .default
+            if (meta.boards?.isEmpty ?? true), let topBoards = bundle.boards, !topBoards.isEmpty {
+                meta.boards = topBoards
+            }
+            if (meta.activeBoard?.isEmpty ?? true), let topActive = bundle.activeBoard {
+                meta.activeBoard = topActive
+            }
+            bundle.meta = meta
             return bundle
         }
 
@@ -197,13 +203,38 @@ final class FirebaseRTDBService {
         }
     }
 
+    private func asObjectArray(_ raw: Any?) -> [[String: Any]] {
+        if let arr = raw as? [[String: Any]] { return arr }
+        if let dict = raw as? [String: Any] {
+            let sortedKeys = dict.keys.sorted { (Int($0) ?? Int.max) < (Int($1) ?? Int.max) }
+            return sortedKeys.compactMap { dict[$0] as? [String: Any] }
+        }
+        return []
+    }
+
+    private func asStringArray(_ raw: Any?) -> [String] {
+        if let arr = raw as? [String] { return arr }
+        if let arr = raw as? [Any] { return arr.compactMap { $0 as? String } }
+        if let dict = raw as? [String: Any] {
+            let sortedKeys = dict.keys.sorted { (Int($0) ?? Int.max) < (Int($1) ?? Int.max) }
+            return sortedKeys.compactMap { dict[$0] as? String }
+        }
+        return []
+    }
+
+    private func asDouble(_ raw: Any?) -> Double? {
+        if let n = raw as? NSNumber { return n.doubleValue }
+        if let s = raw as? String { return Double(s) }
+        return nil
+    }
+
     // MARK: - Scope Config Parser (handles nested stringified `data` + `CONFIG` node)
     func parseScopeConfig(from raw: Any, scopeKey: String) -> ScopeConfig {
         let rawDict = raw as? [String: Any] ?? [:]
         var cloudData: Any = rawDict
         while let dict = cloudData as? [String: Any], let dataStr = dict["data"] as? String,
               let innerData = dataStr.data(using: .utf8),
-              let innerObj = try? JSONSerialization.jsonObject(with: innerData) {
+              let innerObj = try? JSONSerialization.jsonObject(with: innerData, options: [.allowFragments]) {
             cloudData = innerObj
         }
         if let dict = cloudData as? [String: Any], let innerObj = dict["data"] as? [String: Any] {
@@ -226,29 +257,28 @@ final class FirebaseRTDBService {
         config.bgImage = (d["bgImage"] as? String) ?? ""
         config.appName = (d["appName"] as? String) ?? "ORVIX EDU"
         config.appIcon = (d["appIcon"] as? String) ?? ""
-        config.appVersion = (d["appVersion"] as? Int) ?? 1
+        config.appVersion = (d["appVersion"] as? NSNumber)?.intValue ?? 1
         config.themeColor = (d["themeColor"] as? String) ?? "#3b82f6"
         config.englishFont = (d["englishFont"] as? String) ?? "'Inter', sans-serif"
         config.arabicFont = (d["arabicFont"] as? String) ?? "'Cairo', sans-serif"
         config.welcomeMessage = (d["welcomeMessage"] as? String) ?? ""
-        config.latestNotificationUpdate = (d["latestNotificationUpdate"] as? Double) ?? 0
+        config.latestNotificationUpdate = asDouble(d["latestNotificationUpdate"]) ?? 0
 
         // Admins (merge cloudData.admins + CONFIG.admins)
         var wholeAdmins = Set<String>()
         var subAdminEntries: [AdminEntry] = []
         for source in [d["admins"], cfgNode["admins"]] {
-            if let arr = source as? [Any] {
-                for item in arr {
-                    if let email = item as? String {
-                        wholeAdmins.insert(email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased())
-                    } else if let obj = item as? [String: Any], let email = obj["email"] as? String {
-                        let clean = email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-                        let type = (obj["type"] as? String) ?? "general"
-                        if type == "subject", let sub = obj["subject"] as? String {
-                            subAdminEntries.append(AdminEntry(email: clean, type: "subject", subject: sub))
-                        } else {
-                            wholeAdmins.insert(clean)
-                        }
+            let list: [Any] = (source as? [Any]) ?? ((source as? [String: Any]).map { Array($0.values) } ?? [])
+            for item in list {
+                if let email = item as? String {
+                    wholeAdmins.insert(email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased())
+                } else if let obj = item as? [String: Any], let email = obj["email"] as? String {
+                    let clean = email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+                    let type = (obj["type"] as? String) ?? "general"
+                    if type == "subject", let sub = obj["subject"] as? String {
+                        subAdminEntries.append(AdminEntry(email: clean, type: "subject", subject: sub))
+                    } else {
+                        wholeAdmins.insert(clean)
                     }
                 }
             }
@@ -262,8 +292,9 @@ final class FirebaseRTDBService {
             if let map = source as? [String: Any] {
                 for (rawKey, val) in map {
                     let emailKey = rawKey.trimmingCharacters(in: .whitespacesAndNewlines).lowercased().replacingOccurrences(of: ",", with: ".")
-                    if let list = val as? [String] {
-                        mergedSubAdmins[emailKey, default: []].formUnion(list)
+                    let subs = asStringArray(val)
+                    if !subs.isEmpty {
+                        mergedSubAdmins[emailKey, default: []].formUnion(subs)
                     }
                 }
             }
@@ -276,69 +307,73 @@ final class FirebaseRTDBService {
                 active: (gb["active"] as? Bool) ?? false,
                 title: (gb["title"] as? String) ?? "",
                 body: (gb["body"] as? String) ?? "",
-                timestamp: (gb["timestamp"] as? Double) ?? 0
+                timestamp: asDouble(gb["timestamp"]) ?? 0
             )
         }
 
         // Recent updates
-        if let arr = d["recentUpdates"] as? [[String: Any]] {
-            config.recentUpdates = arr.compactMap { obj in
-                RecentUpdate(
-                    id: (obj["id"] as? String) ?? UUID().uuidString,
-                    doctor: (obj["doctor"] as? String) ?? "",
-                    subject: (obj["subject"] as? String) ?? "",
-                    timestamp: (obj["timestamp"] as? Double) ?? 0,
-                    message: (obj["message"] as? String) ?? ""
-                )
-            }
+        config.recentUpdates = asObjectArray(d["recentUpdates"]).enumerated().map { idx, obj in
+            RecentUpdate(
+                id: (obj["id"] as? String) ?? "upd_\(idx)_\((obj["timestamp"] as? NSNumber)?.intValue ?? 0)",
+                doctor: (obj["doctor"] as? String) ?? "",
+                subject: (obj["subject"] as? String) ?? "",
+                timestamp: asDouble(obj["timestamp"]) ?? 0,
+                message: (obj["message"] as? String) ?? ""
+            )
         }
 
         // Quick Links
-        if let arr = d["quickLinks"] as? [[String: Any]] {
-            config.quickLinks = arr.compactMap { obj in
-                guard let title = obj["title"] as? String, let url = obj["url"] as? String else { return nil }
-                return QuickLinkItem(
-                    id: (obj["id"] as? Double) ?? Date().timeIntervalSince1970,
-                    icon: (obj["icon"] as? String) ?? "🔗",
-                    title: title,
-                    desc: obj["desc"] as? String,
-                    url: url
-                )
-            }
+        config.quickLinks = asObjectArray(d["quickLinks"]).enumerated().compactMap { idx, obj in
+            guard let title = obj["title"] as? String, let url = obj["url"] as? String else { return nil }
+            return QuickLinkItem(
+                id: asDouble(obj["id"]) ?? Double(idx + 1),
+                icon: (obj["icon"] as? String) ?? "🔗",
+                title: title,
+                desc: obj["desc"] as? String,
+                url: url
+            )
         }
 
-        // Active Poll
+        // Active Poll (ignore empty shell polls where question or options are empty)
         if let pollObj = d["activePoll"] as? [String: Any],
            let pollData = try? JSONSerialization.data(withJSONObject: pollObj),
-           let poll = try? JSONDecoder().decode(ActivePoll.self, from: pollData) {
+           let poll = try? JSONDecoder().decode(ActivePoll.self, from: pollData),
+           !poll.question.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+           !poll.options.isEmpty {
             config.activePoll = poll
         }
 
-        // Weekly Tasks
-        if let wtObj = d["weeklyTasks"] as? [String: Any],
-           let tasksObj = wtObj["tasks"] as? [String: [[String: Any]]] {
-            var parsedWT: [String: [WeeklyTaskItem]] = [:]
-            for (sec, items) in tasksObj {
-                parsedWT[sec] = items.map { obj in
-                    WeeklyTaskItem(
-                        id: (obj["id"] as? String) ?? UUID().uuidString,
-                        text: (obj["text"] as? String) ?? "",
-                        deadline: obj["deadline"] as? String,
-                        link: obj["link"] as? String,
-                        active: obj["active"] as? Bool,
-                        createdAt: obj["createdAt"] as? Double
-                    )
+        // Weekly Tasks (supports string createdAt, missing id, and dynamic sections)
+        if let wtObj = d["weeklyTasks"] as? [String: Any] {
+            config.weeklyTaskSections = asStringArray(wtObj["sections"])
+            if let tasksObj = wtObj["tasks"] as? [String: Any] {
+                var parsedWT: [String: [WeeklyTaskItem]] = [:]
+                for (sec, rawItems) in tasksObj {
+                    let objs = asObjectArray(rawItems)
+                    parsedWT[sec] = objs.enumerated().map { idx, obj in
+                        let text = (obj["text"] as? String) ?? ""
+                        let stableId = (obj["id"] as? String) ?? "wt_\(sec)_\(idx)_\(abs(text.hashValue))"
+                        return WeeklyTaskItem(
+                            id: stableId,
+                            text: text,
+                            deadline: obj["deadline"] as? String,
+                            link: obj["link"] as? String,
+                            active: obj["active"] as? Bool,
+                            createdAt: asDouble(obj["createdAt"]),
+                            createdAtText: obj["createdAt"] as? String
+                        )
+                    }
                 }
+                config.weeklyTasks = parsedWT
             }
-            config.weeklyTasks = parsedWT
         }
 
         // Grade Config
         if let gc = d["gradeConfig"] as? [String: Any] {
             var parsedGC: [String: Int] = [:]
             for (k, v) in gc {
-                if let i = v as? Int { parsedGC[k] = i }
-                else if let dbl = v as? Double { parsedGC[k] = Int(dbl) }
+                if let n = v as? NSNumber { parsedGC[k] = n.intValue }
+                else if let s = v as? String, let i = Int(s) { parsedGC[k] = i }
             }
             config.gradeConfig = parsedGC
         }
@@ -348,22 +383,23 @@ final class FirebaseRTDBService {
             var parsedDB: [String: SubjectNode] = [:]
             for (subjectName, rawSub) in dbObj {
                 guard let subDict = rawSub as? [String: Any] else { continue }
-                let doctors = (subDict["doctors"] as? [String]) ?? []
+                let doctors = asStringArray(subDict["doctors"])
                 var doctorRoots: [String: [CourseItem]] = [:]
                 for docName in doctors {
                     if let docDict = subDict[docName] as? [String: Any] {
-                        if let rootArr = docDict["root"] as? [[String: Any]] {
-                            doctorRoots[docName] = rootArr.compactMap(parseCourseItem)
+                        if let rootRaw = docDict["root"] {
+                            doctorRoots[docName] = asObjectArray(rootRaw).compactMap(parseCourseItem)
                         } else {
                             // Legacy migration fallback
                             var legacyItems: [CourseItem] = []
                             for (folderName, val) in docDict where folderName != "root" {
-                                if let childrenArr = val as? [[String: Any]] {
+                                let children = asObjectArray(val).compactMap(parseCourseItem)
+                                if !children.isEmpty {
                                     legacyItems.append(CourseItem(
-                                        id: UUID().uuidString,
+                                        id: "leg_\(docName)_\(folderName)",
                                         name: folderName,
                                         type: "folder",
-                                        children: childrenArr.compactMap(parseCourseItem)
+                                        children: children
                                     ))
                                 }
                             }
@@ -381,18 +417,19 @@ final class FirebaseRTDBService {
 
     private func parseCourseItem(_ obj: [String: Any]) -> CourseItem? {
         guard let name = obj["name"] as? String else { return nil }
-        let id = (obj["id"] as? String) ?? UUID().uuidString
+        let id = (obj["id"] as? String) ?? ((obj["id"] as? NSNumber)?.stringValue) ?? "item_\(abs(name.hashValue))"
         let type = (obj["type"] as? String) ?? "file"
-        let childrenRaw = obj["children"] as? [[String: Any]]
+        let childrenObjs = asObjectArray(obj["children"])
+        let children = childrenObjs.isEmpty && obj["children"] == nil ? nil : childrenObjs.compactMap(parseCourseItem)
         return CourseItem(
             id: id,
             name: name,
             type: type,
             link: obj["link"] as? String,
-            ts: obj["ts"] as? Double,
+            ts: asDouble(obj["ts"]),
             date: obj["date"] as? String,
-            fullDate: obj["fullDate"] as? Double,
-            children: childrenRaw?.compactMap(parseCourseItem)
+            fullDate: asDouble(obj["fullDate"]),
+            children: children
         )
     }
 
@@ -411,6 +448,23 @@ final class FirebaseRTDBService {
         var adminsList: [Any] = config.admins
         for entry in config.subjectAdminEntries {
             adminsList.append(["email": entry.email, "type": "subject", "subject": entry.subject ?? ""])
+        }
+
+        var wtDict: [String: Any] = [
+            "tasks": config.weeklyTasks.mapValues { list in
+                list.map { t -> [String: Any] in
+                    var m: [String: Any] = ["id": t.id, "text": t.text]
+                    if let d = t.deadline { m["deadline"] = d }
+                    if let l = t.link { m["link"] = l }
+                    if let a = t.active { m["active"] = a }
+                    if let cText = t.createdAtText { m["createdAt"] = cText }
+                    else if let c = t.createdAt { m["createdAt"] = c }
+                    return m
+                }
+            }
+        ]
+        if !config.weeklyTaskSections.isEmpty {
+            wtDict["sections"] = config.weeklyTaskSections
         }
 
         var dict: [String: Any] = [
@@ -444,18 +498,7 @@ final class FirebaseRTDBService {
                 if let desc = q.desc { m["desc"] = desc }
                 return m
             },
-            "weeklyTasks": [
-                "tasks": config.weeklyTasks.mapValues { list in
-                    list.map { t -> [String: Any] in
-                        var m: [String: Any] = ["id": t.id, "text": t.text]
-                        if let d = t.deadline { m["deadline"] = d }
-                        if let l = t.link { m["link"] = l }
-                        if let a = t.active { m["active"] = a }
-                        if let c = t.createdAt { m["createdAt"] = c }
-                        return m
-                    }
-                }
-            ],
+            "weeklyTasks": wtDict,
             "gradeConfig": config.gradeConfig,
             "database": dbDict
         ]

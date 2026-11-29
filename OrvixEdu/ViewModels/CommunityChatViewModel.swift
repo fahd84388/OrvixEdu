@@ -53,6 +53,9 @@ final class CommunityChatViewModel: ObservableObject {
         } else if let user = appState.user {
             profileName = user.name
             profilePhone = user.phone
+            isJoined = false
+        } else {
+            isJoined = false
         }
     }
 

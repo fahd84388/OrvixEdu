@@ -51,6 +51,10 @@ struct AttendanceView: View {
             .task {
                 await vm.load(appState: appState)
             }
+            .onChange(of: appState.scope.scopeKey) { _, _ in
+                vm.selectedSubject = ""
+                Task { await vm.load(appState: appState) }
+            }
         }
     }
 
